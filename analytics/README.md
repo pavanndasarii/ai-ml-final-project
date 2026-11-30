@@ -1,74 +1,132 @@
-# Titanic Survival Analysis and Machine Learning
+# Module 2 – Analytics Pipeline
 
-## Objective
+## Titanic Dataset – Exploratory Data Analysis and Predictive Modeling
 
-Analyze the Titanic passenger dataset and develop machine learning classification models to predict passenger survival.
+### Project Overview
 
-## Project Workflow
+This module is part of the Zepto Data & AI Platform project. It implements an end-to-end data analytics and machine learning workflow using the Titanic dataset.
 
-- Exploratory Data Analysis (EDA)
-- Data cleaning and missing value handling
-- Analysis of passenger survival patterns
-- Feature selection and preprocessing
-- Categorical feature encoding and numerical feature scaling
-- Model training and evaluation
-- Hyperparameter tuning using GridSearchCV
-- Feature importance analysis
+The project is divided into two parts:
 
-## Machine Learning Models
+- **Part A:** Exploratory Data Analysis and Data Cleaning
+- **Part B:** Predictive Modeling and Model Evaluation
 
-Three classification models were developed:
+## Objectives
+
+- Explore passenger characteristics and survival patterns.
+- Identify and handle missing values and outliers.
+- Perform statistical analysis and data visualization.
+- Build leakage-aware machine learning pipelines.
+- Evaluate and compare classification models.
+- Investigate class imbalance using class weighting and SMOTE.
+- Optimize Random Forest using hyperparameter tuning.
+- Predict ticket fares using Linear Regression.
+- Save and verify a reusable machine learning pipeline.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Programming |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical computations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Scikit-learn | Preprocessing and machine learning |
+| Imbalanced-learn | Class imbalance handling |
+| Joblib | Model persistence |
+| Google Colab | Development environment |
+| GitHub | Version control and documentation |
+
+## Project Structure
+
+```text
+analytics/
+├── 01_eda.ipynb
+├── 02_modeling.ipynb
+├── titanic.csv
+├── best_model.pkl
+└── README.md
+```
+
+## Part A – Exploratory Data Analysis
+
+### Dataset Overview
+
+- Original records: 891
+- Original features: 15
+- Cleaned records: 889
+- Cleaned features: 14
+
+### Data Cleaning
+
+- Handled missing age values using median imputation.
+- Removed records with missing embarkation information.
+- Removed the deck column due to its high missing-value percentage.
+- Identified outliers using the Interquartile Range (IQR) method.
+
+### Statistical Analysis and Visualization
+
+- Histograms and boxplots
+- Mean, median and mode analysis
+- Survival rate analysis
+- Passenger class and gender analysis
+- Correlation heatmap
+- Exploratory feature standardization
+
+### Key Findings
+
+| Observation | Result |
+|---|---:|
+| Female survival rate | 74.04% |
+| Male survival rate | 18.89% |
+| First-class survival rate | 62.62% |
+| Second-class survival rate | 47.28% |
+| Third-class survival rate | 24.24% |
+| Age outliers | 65 |
+| Fare outliers | 114 |
+
+The analysis revealed that gender and passenger class were strongly associated with survival outcomes. The fare distribution also exhibited positive skewness.
+
+## Part B – Predictive Modeling
+
+### Data Preprocessing
+
+The original Titanic dataset was divided into training and testing sets using an 80:20 stratified split.
+
+- Training samples: 712
+- Testing samples: 179
+- Numerical missing values: Median imputation
+- Categorical missing values: Most frequent imputation
+- Numerical scaling: StandardScaler
+- Categorical encoding: OneHotEncoder
+
+ColumnTransformer and Pipeline were used to ensure that preprocessing was fitted only on training data, preventing data leakage.
+
+### Classification Models
+
+Three baseline classification algorithms were implemented:
 
 - Logistic Regression
-- Decision Tree Classifier
-- Random Forest Classifier
+- Decision Tree
+- Random Forest
 
-## Model Evaluation
+### Classification Performance
 
-Models were evaluated using:
+| Model | Accuracy | Precision | Recall | F1 Score |
+|---|---:|---:|---:|---:|
+| Logistic Regression | 0.8045 | 0.7931 | 0.6667 | 0.7244 |
+| Decision Tree | 0.8156 | 0.7727 | 0.7391 | 0.7556 |
+| Random Forest | 0.8156 | 0.8000 | 0.6957 | 0.7442 |
+| Tuned Random Forest | 0.8156 | 0.8214 | 0.6667 | 0.7360 |
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- ROC-AUC
+Confusion matrices, ROC curves, ROC-AUC scores and Decision Tree visualization are available in the modeling notebook.
 
-### Model Results
+### Class Imbalance Handling
 
-| Model | Accuracy | F1-score | ROC-AUC |
+Three Logistic Regression variants were evaluated.
+
+| Strategy | Precision | Recall | F1 Score |
 |---|---:|---:|---:|
-| Logistic Regression | 0.8045 | 0.7244 | 0.8437 |
-| Decision Tree | 0.8156 | 0.7556 | 0.7967 |
-| Random Forest | 0.8156 | 0.7442 | 0.8271 |
-
-The original Decision Tree achieved the highest F1-score among the three original models.
-
-## Hyperparameter Optimization
-
-GridSearchCV with 5-fold cross-validation was used to test 45 Decision Tree hyperparameter combinations.
-
-The tuned model was compared with the original Decision Tree. The original model was retained because it achieved a higher test F1-score.
-
-## Feature Importance
-
-Feature importance analysis identified sex, age, fare, and passenger class as influential features in the Decision Tree model.
-
-## Project Files
-
-- `01_eda.ipynb` – Exploratory Data Analysis
-- `02_modeling.ipynb` – Data preprocessing, model training, evaluation, hyperparameter tuning, and feature importance
-
-## Libraries and Tools
-
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Google Colab
-- Git and GitHub
-
-## Conclusion
-
-This project demonstrates an end-to-end machine learning workflow, including exploratory data analysis, data preprocessing, classification, model evaluation, hyperparameter optimization, and model interpretation.
+| Baseline | 0.7931 | 0.6667 | 0.7244 |
+| Balanced Class Weights | 0.7297 | 0.782
