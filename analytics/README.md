@@ -1,6 +1,16 @@
 # Module 2 – Analytics Pipeline
 
 ## Titanic Dataset – Exploratory Data Analysis and Predictive Modeling
+## Live Demo
+
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://titanic-survival-predictor-pavan.streamlit.app/)
+
+Try the interactive Titanic Survival Predictor.
+
+Enter passenger details to generate real-time survival
+predictions using the trained Random Forest pipeline.
+
+The application is deployed using Streamlit Community Cloud.
 
 ### Project Overview
 
