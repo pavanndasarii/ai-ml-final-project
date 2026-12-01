@@ -14,7 +14,7 @@ The application is deployed using Streamlit Community Cloud.
 
 ### Project Overview
 
-This module is part of the Zepto Data & AI Platform project. It implements an end-to-end data analytics and machine learning workflow using the Titanic dataset.
+This module implements an end-to-end data analytics and machine learning workflow using the Titanic dataset.
 
 The project is divided into two parts:
 
